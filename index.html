@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LunarjetmaN's Workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE  occasion: a hobbyist's personal page, warm and playful but tidy
+   IDEA   an Amiga Workbench screen: blue desktop, white title bars, orange highlights; each project is a window
+   PICTURE live starfield in the header window, then every project window carries its own screenshot or a drawing of it
+   COLOUR Workbench blue #0055aa ground, white, black ink, orange #ff8800 accent; night = deep navy #0a1a33
+   TYPE   Silkscreen for title bars and headings, IBM Plex Sans for text
+   LAYOUT title bar strip, hero window with starfield + intro, filter chips, 2-col window grid (1 col under 760px) */
+:root{color-scheme:light dark;--bg:light-dark(#0055aa,#0a1a33);--win:light-dark(#ffffff,#121c2e);--ink:light-dark(#111111,#e9eef7);--soft:light-dark(#4a5566,#9fb0c8);--bar:light-dark(#ffffff,#1d2b45);--edge:light-dark(#000000,#4b6a99);--org:#ff8800;--blue:#0055aa}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.px{font-family:Silkscreen,"Courier New",monospace}
+.top{background:var(--bar);color:var(--ink);border-bottom:3px solid var(--edge);display:flex;justify-content:space-between;gap:12px;padding:6px max(5vw,16px);font-size:14px}
+.top span:last-child{color:var(--soft)}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 40px}
+.w{background:var(--win);border:3px solid var(--edge);box-shadow:6px 6px 0 rgba(0,0,0,.35);display:flex;flex-direction:column}
+.tb{display:flex;align-items:center;gap:10px;background:var(--bar);border-bottom:3px solid var(--edge);padding:4px 8px;font-size:13px}
+.tb i{width:16px;height:16px;border:2px solid var(--edge);background:var(--win);flex:none;position:relative}
+.tb i::after{content:"";position:absolute;inset:3px;background:var(--edge)}
+.tb b{font-weight:400;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--blue) 35%,transparent) 3px 5px);padding:0 4px}
+.tb b span{background:var(--bar);padding:0 6px}
+.tb em{font-style:normal;color:#fff;background:var(--org);padding:0 6px;border:2px solid var(--edge);white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.hero .fig{position:relative;min-height:340px;background:#000;border-right:3px solid var(--edge)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.hi{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 Silkscreen,monospace;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.hi p{margin:0;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px}
+.stats div{font-size:14px;color:var(--soft)}
+.stats strong{display:block;font:700 28px/1 Silkscreen,monospace;color:var(--ink)}
+.filt{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 22px}
+.filt button{font:14px Silkscreen,monospace;min-height:44px;padding:0 16px;background:var(--win);color:var(--ink);border:3px solid var(--edge);box-shadow:3px 3px 0 rgba(0,0,0,.35);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--org);color:#000}
+.filt button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.more{font:700 clamp(24px,3vw,32px)/1.1 Silkscreen,monospace;color:#fff;margin:48px 0 20px}
+.body h3{font:700 18px/1.15 Silkscreen,monospace;margin:0}
+.grid3 .body{padding:14px 16px 16px;gap:8px}
+.grid3 .body p{font-size:15px}
+.shot{aspect-ratio:16/9;background:#000;border-bottom:3px solid var(--edge);position:relative;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.shot img.pix{image-rendering:pixelated;object-fit:cover;object-position:50% 30%}
+.shot svg,.shot canvas{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{font:700 22px/1.1 Silkscreen,monospace;margin:0}
+.body p{margin:0}
+.body ul{margin:0;padding-left:1.1em;color:var(--ink)}
+.body li{margin:2px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;border:2px solid var(--edge);padding:1px 8px;color:var(--soft)}
+.st{font-size:13px;color:var(--soft)}
+.st b{color:var(--ink)}
+.body a.out{font-size:14px;font-weight:600;text-decoration-color:var(--org);text-decoration-thickness:2px}
+footer{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:#fff;font-size:14px}
+footer .w{color:var(--ink)}
+footer .body{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.hero .fig{border-right:0;border-bottom:3px solid var(--edge);min-height:240px}}
+@media(prefers-reduced-motion:reduce){.fig canvas{animation:none}}
+</style>
+</head>
+<body>
+<div class="top px"><span>LunarjetmaN Workbench</span><span id="count"></span></div>
+<main>
+<section class="w" aria-label="About">
+  <div class="tb px"><i></i><b><span>About</span></b></div>
+  <div class="hero">
+    <div class="fig"><canvas id="stars" aria-label="Rotating starfield, from the Starfield 1200 project"></canvas></div>
+    <div class="hi">
+      <h1>Things I've been building</h1>
+      <p>Retro games and demos for the Amiga and Commodore 64, a YouTube channel about strange old patents, PC and Android games, sleep videos, apps, desktop tools and a home lab. Most of it was made with Claude Code as a coding partner.</p>
+      <p class="st">Most projects are private, so there are no downloads here, only a short summary of each.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<nav class="filt" id="filt" aria-label="Filter projects"></nav>
+<section class="grid" id="grid"></section>
+<h2 class="more px" id="moreh">More projects</h2>
+<section class="grid3" id="grid2"></section>
+</main>
+<footer>
+  <div class="w"><div class="tb px"><i></i><b><span>Contact</span></b></div>
+  <div class="body"><span>Videos: <a href="https://www.youtube.com/@OddInventionsOffice">youtube.com/@OddInventionsOffice</a></span><span>Code: <a href="https://github.com/scotbeachell-lab">github.com/scotbeachell-lab</a></span></div></div>
+</footer>
+<script>
+{
+const P=[
+{id:"miner",cat:"Amiga",title:"Space Miner",bar:"Space Miner (A1200)",status:"Playable, in progress",
+ img:"img/miner.png",pix:1,
+ text:"A 2D mining platformer for the Amiga 1200, written in 68000 assembly. You land on a planet, dig down for copper, gold, crystal and ruby, carry the ore back to your ship, then fly to a space station to sell it and buy upgrades.",
+ pts:["Smooth-scrolling 1280×512 map at 50 fps with Terraria-style auto-tiles","Mining with cracks and hardness, aliens to stomp, an air supply and a mini map","Fly-to-station sequence with docking and a working shop","Title screen with the rotating starfield, chiptune and 18 sound effects"],
+ tags:["68000 asm","AGA","Pixel art","Python tools"]},
+{id:"steel",cat:"Amiga",title:"Steel Front '44",bar:"Steel Front '44",status:"Paused",
+ img:"img/steelfront.jpg",
+ text:"A Second World War real-time strategy game for an Amiga 1200 with a graphics card. Pump oil with supply trucks, build a base, train riflemen, tanks and fighters, and destroy every enemy building.",
+ pts:["640×480 in 256 colours through RTG, or its own chunky-to-planar routine on plain AGA","Computer opponent, attack-move, control groups, minimap","The same game code also builds for Linux, so AI-vs-AI test games run headless"],
+ tags:["C (vbcc)","RTG / AGA","SDL2 host build"]},
+{id:"star",cat:"Amiga",title:"Starfield 1200",bar:"Starfield 1200",status:"Finished",
+ draw:"stars",
+ text:"A 3D starfield that slowly rolls around you as you fly through it. 800 stars at a steady 50 frames a second on a stock A1200, with no blitter, just the CPU. It became the title screen of Space Miner.",
+ pts:["7 shades of grey-blue by depth, near stars drawn wider","Double buffered, with erase lists","Big SPACE MINER logo on its own bitplane"],
+ tags:["68000 asm","A1200"]},
+{id:"glenz",cat:"Amiga",title:"Amiga Glenz",bar:"Glenz demo",status:"Finished",
+ img:"img/glenz.jpg",
+ text:"A classic demoscene effect: a large see-through 'glenz' solid that morphs and spins, with its colours following the copper background. One program runs on both the A500 and the A1200.",
+ pts:["Own ProTracker music player on CIA timers","24-bit copper gradient on AGA, 12-bit on OCS","Built with a small 68000 assembler written for the project"],
+ tags:["68000 asm","OCS / AGA","Demoscene"]},
+{id:"wave",cat:"C64",title:"The Wave",bar:"The Wave (C64)",status:"Paused",
+ draw:"wave",
+ text:"A filled sine wave rolling across the screen of a Commodore 64, in black and white, with an intro where a logo swings and flips over a layer of sprites, and a SID tune.",
+ pts:["Character-based wave filled every frame","Swinging logo intro with a sprite layer behind it","Tested in VICE with a script that checks picture and timing"],
+ tags:["6502 asm","64tass","VICE"]},
+{id:"odd",cat:"Video",title:"Odd Inventions Office",bar:"Odd Inventions Office",status:"5 episodes made",
+ img:"img/helmet.jpg",link:["Watch on YouTube","https://www.youtube.com/@OddInventionsOffice"],
+ text:"A YouTube channel about real patents for strange inventions. Each four-to-five-minute case file uses the original patent drawings, public domain archive photos and clearly labelled AI-made scenes.",
+ pts:["Episodes so far: the dimple maker, the baby cage, the safety coffin, the pigeon camera and the helmet gun","Narration by Piper text-to-speech, clips from LTX-Video run on my own graphics card","Scripts, fact checks and edits produced with Python"],
+ tags:["YouTube","LTX-Video","Piper TTS","Python"]},
+{id:"city",cat:"Games",title:"Autonomous City",bar:"Autonomous City (Godot)",status:"Playable",
+ draw:"city",
+ text:"A city-builder that builds itself. You never click on the map: an AI planner grows the city every day, and you steer it only with policy sliders and the tax rate.",
+ pts:["Residential, farms, industry, commerce, utilities and civic buildings","Balanced with 1,500-day automatic test runs across policy mixes","Pan, zoom, speed control and a building inspector"],
+ tags:["Godot 4","GDScript"]},
+{id:"tiler",cat:"Apps & tools",title:"Tiler for KDE Plasma 6",bar:"Tiler",status:"Released, open source",
+ draw:"tiles",link:["View on GitHub","https://github.com/scotbeachell-lab/kde-tiler"],
+ text:"Automatic window tiling for the KDE Plasma 6 desktop, with a panel widget for switching layouts, gaps and the master size.",
+ pts:["Seven layouts: master and stack, master on top, columns, rows, grid, spiral, monocle","Drag a window onto another to swap them","Keyboard shortcuts for focus, swap, float and resize"],
+ tags:["KWin script","QML","JavaScript","GPL-3.0"]},
+{id:"wh",cat:"Apps & tools",title:"8th Companion",bar:"8th Companion (Android)",status:"Working, personal use",
+ draw:"phone",
+ text:"An Android helper for playing Warhammer 40,000 8th edition at the table, Concept by Magoo1996.",
+ pts:["Codex browser for units and rules","Army list builder with detachments, command points and points","Game tracker for CP, victory points, phases, wounds and stratagems","Dice roller and attack calculator"],
+ tags:["Android","JavaScript","WebView"]},
+{id:"drowse",cat:"Apps & tools",title:"Drowse",bar:"Drowse (Android)",status:"In progress",
+ draw:"sound",
+ text:"A sleep sounds app for Android. Mix rain, distant thunder, a crackling fire, ocean waves, wind in a forest and a box fan, and keep them playing with the screen off.",
+ pts:["Background playback controllable from headsets and watches","Six looping recorded soundscapes"],
+ tags:["Android","Kotlin","Media3"]},
+{id:"hist",cat:"Apps & tools",title:"History Scan",bar:"History Scan",status:"Runs daily",
+ text:"A small automation that checks BBC iPlayer and Prime Video every evening for history programmes and adds new ones to a spreadsheet, so nothing good slips past.",
+ pts:["Runs on a timer at 17:37 each day","Uses Claude with browser control to read both sites"],
+ tags:["Automation","systemd","Google Sheets"]}
+,{cat:"Amiga",title:"DELVE",status:"Playable, open source",text:"A real-time rogue-lite dungeon crawler for the A1200. Flip-screen rooms lock until every monster is dead; find the trapdoor to go deeper, and each floor hits harder.",tags:["C","AGA","Kenney CC0 art"],link:["View on GitHub","https://github.com/scotbeachell-lab/delve-amiga"]}
+,{cat:"Amiga",title:"Village",status:"Prototype",text:"A top-down farming game for the A1200 with 8-way hardware scrolling, a river and bridge, six fields, a day and night cycle faded in 24-bit colour, and farmhands who plant, water and harvest.",tags:["C (vbcc)","AGA"]}
+,{cat:"Amiga",title:"Wormhole",status:"Prototype",text:"Dodge the debris flying out of a glowing wormhole, on a stock A1200 with no fast RAM. Ship and rocks are AGA hardware sprites moving at 50 fps over a textured tunnel.",tags:["AGA sprites","A1200"]}
+,{cat:"Web",title:"Guru Meditation Pinball",status:"Playable in a browser",text:"A pinball table in a web page, themed on the Amiga's famous red 'Guru Meditation' crash box.",tags:["HTML5 canvas"]}
+,{cat:"Web",title:"Amiga Workbench Emulator",status:"Working",text:"An Amiga 500/1200 emulator inside a Workbench 1.3-style window in one web page, with two floppy drives, a free AROS demo boot and a Linux Mint panel launcher.",tags:["EmulatorJS","PUAE","Cinnamon applet"]}
+,{cat:"C64",title:"C64 Emulator",status:"Working",text:"A Commodore 64 in a web page plus a Linux Mint panel applet: boot to READY, or pick a game from a folder and it loads and runs by itself, flipping disk sides when asked.",tags:["EmulatorJS","VICE","Cinnamon applet"]}
+,{cat:"C64",title:"C64 on an FPGA",status:"Experiment",text:"Bringing up a BeMicro CV FPGA board: finding pins, testing clocks and DDR3 memory, then running a Commodore 64 core on it with SD card loading.",tags:["FPGA","Verilog / VHDL","Quartus"]}
+,{cat:"Games",title:"Gravel Rush",status:"Playable",text:"A low-poly 3D rally racer for Linux, Windows and Android, inspired by Amiga racers. The track, scenery, cars and sounds are all generated in code, with graphics settings from low to ultra.",tags:["Godot 4.7","3D","Android"]}
+,{cat:"Games",title:"Station Breach",status:"Playable",text:"A side-scrolling sci-fi action platformer: fight through three sectors of a silent research outpost past drones, turrets, laser grids and coolant pits.",tags:["Godot 4","GDScript","Gamepad"]}
+,{cat:"Games",title:"Robot Siege",status:"Free on Android",text:"A tower-defence game: a brass steampunk fortress against waves of clockwork robots. Drop bombs and marines, pick power-ups between waves, and face a boss every fifth wave.",tags:["Godot 4.7","Android"]}
+,{cat:"Games",title:"Dungeon NPCs",status:"Working, open source",text:"A little Godot dungeon where humans and orcs wander, gossip, trade and brawl, and two messengers announce your new Gmail and calendar events.",tags:["Godot 4","Gmail","Calendar"],link:["View on GitHub","https://github.com/scotbeachell-lab/dungeon-npcs"]}
+,{cat:"Games",title:"Dwarven City",status:"Greybox",text:"A first greybox level for a dwarven city in Unreal Engine 5, run on Linux through Proton.",tags:["Unreal Engine 5"]}
+,{cat:"Video",title:"ASCII Night-City Walk",status:"8-hour video",text:"An 8-hour sleep video: a slow walk through a rainy night city, ray-cast in 3D onto a grid of ASCII characters, with a seamless ambient soundtrack.",tags:["Python","NumPy","FFmpeg"]}
+,{cat:"Video",title:"ASCII Thunderstorm Sky",status:"8-hour video",text:"Lie back and look up into a night thunderstorm drawn in ASCII: drifting clouds lit by lightning, steady rain and rolling thunder for sleep.",tags:["Python","FFmpeg"]}
+,{cat:"Video",title:"How VLANs Work",status:"Explainer video",text:"A two-minute narrated explainer of VLANs, from one shared office switch to tagged trunks, animated in a web page and rendered to video.",tags:["Animation","TTS","Node"]}
+,{cat:"Apps & tools",title:"PocketShelf",status:"In progress",text:"A gamepad-first game library, emulator frontend and home launcher for Retroid Pocket handhelds, with box art scraping and multi-disc games.",tags:["Kotlin","Jetpack Compose","Android"]}
+,{cat:"Apps & tools",title:"Scripture",status:"Working",text:"A Bible app with a verse of the day that follows the Church of England calendar, search, bookmarks, highlights, notes and a Bible-in-a-year plan. Works offline.",tags:["React Native","Expo"]}
+,{cat:"Apps & tools",title:"PhotoFinish Lap Timer",status:"Android app",text:"A lap timer app for Android, with its privacy policy published on GitHub Pages.",tags:["Android"]}
+,{cat:"Apps & tools",title:"beachell-tube",status:"Working",text:"YouTube for an old iPad mini on iOS 9. The PC does the work with yt-dlp and the iPad gets plain pages and video it can still play, in 360p or 720p.",tags:["Python","yt-dlp"]}
+,{cat:"Apps & tools",title:"iPad PDF Reader",status:"Working",text:"A tiny home-network server and reader page so the old iPad mini can read a folder of PDFs, remembering the page in each book.",tags:["Python","HTML"]}
+,{cat:"Desktop",title:"nightjar",status:"Released, open source",text:"A terminal music player with live FFT visualisers, a 10-band equaliser, internet radio, gapless playback and oh-my-posh themes.",tags:["Python","NumPy","Linux"],link:["View on GitHub","https://github.com/scotbeachell-lab/nightjar"]}
+,{cat:"Desktop",title:"AmigaGloss icons",status:"Released, open source",text:"A glossy AmigaOS 4-style icon theme for KDE Plasma: about 460 icons, all drawn from Python code as SVG, nothing copied.",tags:["KDE Plasma","Python","SVG"],link:["View on GitHub","https://github.com/scotbeachell-lab/amiga-gloss-icons"]}
+,{cat:"Desktop",title:"Custom Widgets",status:"Released, open source",text:"Borderless desktop widgets and a mini arcade for Windows with nothing to install. Each XAML file becomes a widget and reloads as you save it.",tags:["Windows","WPF"],link:["View on GitHub","https://github.com/scotbeachell-lab/custom-widgets"]}
+,{cat:"Desktop",title:"Crypto Ticker",status:"Working",text:"A Cinnamon desklet that scrolls the prices of the top 20 cryptocurrencies across the desktop.",tags:["Cinnamon","JavaScript"]}
+,{cat:"Homelab",title:"Offline homelab",status:"Running",text:"A plan and Docker stack for when the internet goes down: offline UK maps, Wikipedia and survival guides, an e-book library, Khan Academy lessons, notes and media, all on the home network.",tags:["Proxmox","Docker","Kiwix"]}
+,{cat:"Homelab",title:"Media server",status:"Running",text:"Plex and downloads on a small HP mini PC, with media on a NAS and every app's settings kept safely on local disk.",tags:["Debian","Docker","Plex"]}
+,{cat:"Homelab",title:"Network status",status:"Running",text:"A status page for the home network: each PC pushes its stats and timer results every 30 seconds, alongside a Proxmox report.",tags:["Python","systemd"]}
+,{cat:"Web",title:"Aurelia System",status:"Web demo",text:"A space scene in a web page: an imaginary star system to fly around.",tags:["HTML5"]}
+,{cat:"Web",title:"Why LLMs Forget",status:"Interactive explainer",text:"A narrated, animated explainer of why language models lose track of long conversations, with a 3D stage and film-style captions.",tags:["WebGL","Narration"]}
+,{cat:"Web",title:"Moorland in Motion",status:"Generative art",text:"A moorland landscape that paints and moves by itself, hung in a frame on a dark gallery wall.",tags:["Canvas"]}
+,{cat:"Web",title:"Party Field Fireworks",status:"Toy",text:"A cartoon night scene: a wizard's fireworks over a party field, ending with a dragon rocket. Click the sky to launch your own.",tags:["Canvas"]}
+,{cat:"Web",title:"Scots Jailbreak Daily News",status:"Refreshed every morning",text:"A news page that gathers jailbreak news each morning: PS4, PS5, Switch 2, iPhone and Android exploits, plus research on jailbreaking AI models, with articles and YouTube videos.",tags:["Vite","Scheduled refresh"]}
+,{cat:"Games",title:"Jet Set Radio recompile",status:"Experiment",text:"A personal project to recompile the Xbox 360 version of Jet Set Radio so it runs natively on Linux, using the ReXGlue toolkit. Only my own code and patches are kept; no game files.",tags:["C++","CMake","Recompilation"]}
+,{cat:"Desktop",title:"Switch payload tools",status:"Working",text:"A device rule and script for sending payloads to a Nintendo Switch in recovery mode from Linux, and for preparing its SD card, for homebrew.",tags:["udev","Shell"]}
+,{cat:"Homelab",title:"torrent-mover",status:"Running",text:"Every 5 minutes, moves .torrent files from Downloads to the NAS watch folder over SSH, safely: it uploads under a temporary name, waits for files still downloading and retries on failure.",tags:["Shell","systemd","SSH"]}
+,{cat:"Homelab",title:"Homelab dashboards",status:"Live pages",text:"Dashboards for the home lab: an operations overview of the servers and services, and a network health page.",tags:["Dashboard"]}
+,{cat:"Web",title:"scotsworld logos",status:"Finished",text:"A set of logo designs for scotsworld, the home server, generated from Python and compared on one preview page.",tags:["Python","SVG"]}
+
+];
+const cats=["All",...new Set(P.map(p=>p.cat))];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n=c=>P.filter(p=>p.cat===c).length;const stats=[[P.length,"projects"],[n("Amiga")+n("C64"),"for the Amiga and C64"],[n("Games"),"other games"],[n("Video")+4,"videos"]];
+document.getElementById("count").textContent=P.length+" projects · updated Dec 2026";document.getElementById("stats").innerHTML=stats.map(s=>`<div><strong>${s[0]}</strong>${s[1]}</div>`).join("");
+const filt=document.getElementById("filt"),grid=document.getElementById("grid");
+filt.innerHTML=cats.map((c,i)=>`<button class="" type="button" id="f-${i}" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const big=P.filter(p=>p.draw||p.img),small=P.filter(p=>!(big.includes(p)));
+const tagH=p=>`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`;
+const linkH=p=>p.link?`<a class="out" href="${p.link[1]}">${esc(p.link[0])}</a>`:"";
+grid.innerHTML=big.map(p=>`<article class="w" id="${p.id}" data-c="${esc(p.cat)}">
+<div class="tb px"><i></i><b><span>${esc(p.bar)}</span></b><em>${esc(p.cat)}</em></div>
+<div class="shot">${p.img?`<img class="${p.pix?"pix":""}" src="${p.img}" alt="${esc(p.title)} screenshot" loading="lazy">`:`<canvas data-draw="${p.draw}" aria-hidden="true"></canvas>`}</div>
+<div class="body"><h2>${esc(p.title)}</h2><div class="st">Status: <b>${esc(p.status)}</b></div><p>${esc(p.text)}</p>
+<ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${linkH(p)}${tagH(p)}</div></article>`).join("");
+const grid2=document.getElementById("grid2");
+grid2.innerHTML=small.map(p=>`<article class="w" data-c="${esc(p.cat)}">
+<div class="tb px"><i></i><b><span>${esc(p.title)}</span></b><em>${esc(p.cat)}</em></div>
+<div class="body"><h3>${esc(p.title)}</h3><div class="st">Status: <b>${esc(p.status)}</b></div><p>${esc(p.text)}</p>${linkH(p)}${tagH(p)}</div></article>`).join("");
+filt.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ for(const x of filt.children)x.setAttribute("aria-pressed",x===b);
+ const c=b.dataset.c;for(const a of [...grid.children,...grid2.children])a.hidden=!(c==="All"||a.dataset.c===c);document.getElementById("moreh").hidden=![...grid2.children].some(a=>!a.hidden);
+ try{localStorage.setItem("wb-cat",c)}catch(_){}});
+try{const c=localStorage.getItem("wb-cat");if(c){const b=[...filt.children].find(x=>x.dataset.c===c);if(b)b.click()}}catch(_){}
+
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fit(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);return[g,r.width,r.height]}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const stars=Array.from({length:500},()=>({x:rnd()*2-1,y:rnd()*2-1,z:rnd()}));
+const shades=["#33415c","#45577a","#5a6f96","#7489b0","#93a7c9","#b8c8e2","#e6eefb"];
+function drawStars(cv,t){const[g,W,H]=fit(cv);g.fillStyle="#000";g.fillRect(0,0,W,H);const a=t*0.00015,ca=Math.cos(a),sa=Math.sin(a),s=Math.max(W,H)*0.6;
+ for(const p of stars){let z=(p.z-t*0.00008)%1;if(z<=0)z+=1;const x=p.x*ca-p.y*sa,y=p.x*sa+p.y*ca,X=W/2+x/z*s*0.35,Y=H/2+y/z*s*0.35;if(X<0||Y<0||X>W||Y>H)continue;
+  const k=Math.min(6,Math.floor((1-z)*7));g.fillStyle=shades[k];const w=k>4?3:2;g.fillRect(X|0,Y|0,w,2)}}
+function drawWave(cv,t){const[g,W,H]=fit(cv);g.fillStyle="#000";g.fillRect(0,0,W,H);g.fillStyle="#fff";const c=8;
+ for(let x=0;x<W;x+=c){const y=H*0.55+Math.sin(x/W*Math.PI*3+t*0.002)*H*0.18+Math.sin(x/W*Math.PI*7-t*0.0013)*H*0.05;g.fillRect(x,Math.round(y/c)*c,c,H)}
+ g.fillStyle="#888";g.font="bold 18px Silkscreen, monospace";g.fillText("THE WAVE",16,30)}
+function drawCity(cv){const[g,W,H]=fit(cv);g.fillStyle="#7fb069";g.fillRect(0,0,W,H);const c=Math.max(14,W/28);seed=11;
+ const col={r:"#e4c16f",i:"#8d8d99",c:"#4f8fd6",f:"#c9e27a",u:"#f08a4b",v:"#c45bd1"};const k=["r","r","r","i","c","f","u","v"];
+ for(let y=0;y*c<H;y++)for(let x=0;x*c<W;x++){const cx=x-W/c/2,cy=y-H/c/2,d=Math.hypot(cx,cy*1.3);
+  if(x%5===0||y%4===0){if(d<11){g.fillStyle="#555";g.fillRect(x*c,y*c,c,c)}continue}
+  if(d<10&&rnd()<0.9-d*0.05){g.fillStyle=col[k[Math.floor(rnd()*k.length)]];g.fillRect(x*c+1,y*c+1,c-2,c-2);g.fillStyle="rgba(0,0,0,.2)";g.fillRect(x*c+1,y*c+c-4,c-2,3)}}
+ g.fillStyle="#3d7ab8";g.beginPath();g.moveTo(W*0.82,0);g.bezierCurveTo(W*0.7,H*0.4,W*0.95,H*0.6,W*0.85,H);g.lineTo(W,H);g.lineTo(W,0);g.fill()}
+function drawTiles(cv){const[g,W,H]=fit(cv);g.fillStyle="#1d2b45";g.fillRect(0,0,W,H);const m=12,gp=8,w=W-2*m,h=H-2*m;
+ const R=[[0,0,.55,1],[.55,0,.45,.5],[.55,.5,.225,.5],[.775,.5,.225,.5]],cs=["#ff8800","#e9eef7","#e9eef7","#e9eef7"];
+ R.forEach((r,i)=>{const x=m+r[0]*w+gp/2,y=m+r[1]*h+gp/2,ww=r[2]*w-gp,hh=r[3]*h-gp;g.fillStyle="#0a1a33";g.fillRect(x+4,y+4,ww,hh);g.fillStyle=cs[i];g.fillRect(x,y,ww,hh);g.fillStyle="#0055aa";g.fillRect(x,y,ww,16);g.fillStyle=i?"#b8c3d6":"#ffd2a1";for(let l=0;l<5;l++)g.fillRect(x+10,y+28+l*14,Math.max(0,ww*(0.7-l*0.1)),6)})}
+function drawPhone(cv){const[g,W,H]=fit(cv);g.fillStyle="#2b1d1d";g.fillRect(0,0,W,H);const ph=H*0.86,pw=ph*0.5,x=W/2-pw/2,y=H*0.07;
+ g.fillStyle="#000";g.fillRect(x-6,y-6,pw+12,ph+12);g.fillStyle="#191919";g.fillRect(x,y,pw,ph);g.fillStyle="#8b1a1a";g.fillRect(x,y,pw,ph*0.12);
+ g.fillStyle="#f2e6c9";g.font=`bold ${Math.round(ph*0.045)}px Silkscreen, monospace`;g.fillText("GAME",x+10,y+ph*0.08);
+ [["CP",3],["VP",7]].forEach((r,i)=>{const yy=y+ph*(0.18+i*0.15);g.fillStyle="#2c2c2c";g.fillRect(x+8,yy,pw-16,ph*0.12);g.fillStyle="#d6b25e";g.fillText(r[0],x+16,yy+ph*0.08);g.fillStyle="#fff";g.fillText(String(r[1]),x+pw-40,yy+ph*0.08)});
+ const ds=pw*0.2;[4,6,2,5,6,3].forEach((v,i)=>{const dx=x+10+(i%3)*(ds+8),dy=y+ph*0.52+Math.floor(i/3)*(ds+8);g.fillStyle="#efefef";g.fillRect(dx,dy,ds,ds);g.fillStyle=v>=4?"#8b1a1a":"#333";
+  const P={1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]],6:[[.25,.2],[.75,.2],[.25,.5],[.75,.5],[.25,.8],[.75,.8]]}[v];
+  for(const p of P)g.fillRect(dx+p[0]*ds-2,dy+p[1]*ds-2,4,4)})}
+function drawSound(cv,t){const[g,W,H]=fit(cv);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#0c1430");gr.addColorStop(1,"#2a2150");g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle="#f6e7b0";g.beginPath();g.arc(W*0.8,H*0.28,H*0.12,0,7);g.fill();g.fillStyle="#0c1430";g.beginPath();g.arc(W*0.8+H*0.05,H*0.25,H*0.11,0,7);g.fill();
+ const n=6,bw=W*0.7/n,cols=["#7fb3ff","#a7c4ff","#ffb36b","#6fd1d8","#8fd18b","#c9c9e0"];
+ for(let i=0;i<n;i++){const v=0.35+0.25*Math.sin(t*0.0015+i*1.3)+0.1*Math.sin(t*0.004+i);const bh=H*0.5*v;g.fillStyle=cols[i];g.fillRect(W*0.15+i*bw+bw*0.2,H*0.85-bh,bw*0.6,bh)}}
+function drawSheet(cv){const[g,W,H]=fit(cv);g.fillStyle="#fff";g.fillRect(0,0,W,H);const rh=Math.max(22,H/9),cx=[0,W*0.18,W*0.78];seed=5;
+ for(let i=0;i*rh<H;i++){const y=i*rh;g.fillStyle=i?(i%2?"#fff":"#f2f5f9"):"#1e7a46";g.fillRect(0,y,W,rh);
+  for(let j=0;j<3;j++){const cw=(j===1?cx[2]-cx[1]:j?W-cx[2]:cx[1])-20;g.fillStyle=i?(j===1?"#55606e":"#9aa4b2"):"#fff";g.fillRect(cx[j]+10,y+rh*0.38,cw*(i?0.4+rnd()*0.5:0.5),rh*0.24)}
+  g.fillStyle="#d8dde5";g.fillRect(0,y+rh-1,W,1)}
+ g.fillStyle="#d8dde5";g.fillRect(cx[1],0,1,H);g.fillRect(cx[2],0,1,H)}
+const D={stars:drawStars,wave:drawWave,city:drawCity,tiles:drawTiles,phone:drawPhone,sound:drawSound,sheet:drawSheet};
+const anim=new Set(["stars","wave","sound"]);
+const hero=document.getElementById("stars");
+const cvs=[hero,...grid.querySelectorAll("canvas")];
+const kind=cv=>cv===hero?"stars":cv.dataset.draw;
+const redraw=t=>{for(const cv of cvs){if(cv.offsetParent===null)continue;D[kind(cv)](cv,t)}};
+const ro=new ResizeObserver(()=>redraw(performance.now()));for(const cv of cvs)ro.observe(cv);
+if(!still){const loop=t=>{for(const cv of cvs){const k=kind(cv);if(anim.has(k)&&cv.offsetParent!==null){const r=cv.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)D[k](cv,t)}}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+document.fonts&&document.fonts.ready.then(()=>redraw(performance.now()));
+}
+</script>
+</body>
+</html>
