@@ -81,8 +81,8 @@ footer .body{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
     <div class="fig"><canvas id="stars" aria-label="Rotating starfield, from the Starfield 1200 project"></canvas></div>
     <div class="hi">
       <h1>Things I've been building</h1>
-      <p>Retro games and demos for the Amiga and Commodore 64, a YouTube channel about strange old patents, PC and Android games, sleep videos, apps, desktop tools and a home lab. Most of it was made with Claude Code as a coding partner.</p>
-      <p class="st">Most projects are private, so there are no downloads here, only a short summary of each.</p>
+      <p>Retro games and demos for the Amiga, Commodore 64 and PICO-8, a YouTube channel about strange old patents, PC and Android games, sleep videos, apps, desktop tools and a home lab. Most of it was made with Claude Code as a coding partner.</p>
+      <p class="st">Most of the code is private, so those projects just get a short summary. LEZ and OVERTAKE can be played in your browser, and the open source projects link to GitHub.</p>
       <div class="stats" id="stats"></div>
     </div>
   </div>
@@ -100,6 +100,21 @@ footer .body{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
 <script>
 {
 const P=[
+{id:"lez",cat:"PICO-8",title:"LEZ",bar:"LEZ (PICO-8)",status:"Released, play in your browser",
+ img:"img/lez.png",pix:1,link:["Play on itch.io","https://lunarjetman.itch.io/lez"],
+ text:"A pulse-lock rail shooter. Fly down a bending neon wormhole, sweep the crosshair over up to 8 targets and let go: the missiles launch on the beat, and the music builds all the way to the Lattice Core boss.",
+ pts:["Music and sound made entirely in code","A tunnel that bends, rolls and breaks into open space","Aimed enemy shots to dodge or shoot down","Easy mode with auto-aim, and separate high scores"],
+ tags:["PICO-8","Lua","Rail shooter"]},
+{id:"overtake",cat:"PICO-8",title:"OVERTAKE",bar:"OVERTAKE (PICO-8)",status:"Released, play in your browser",
+ img:"img/overtake.png",pix:1,link:["Play on itch.io","https://lunarjetman.itch.io/overtake"],
+ text:"An endless top-down checkpoint racer. The clock is always running down: pass cars to build your combo and nitro, reach the next checkpoint for more time, and see how far you get.",
+ pts:["Five regions, from green valley to a neon city at night","Police chases, and gangsters who shoot back","Forks in the road: a scenic route or a shorter, busier one","A daily run with the same road for everyone"],
+ tags:["PICO-8","Lua","Racing"]},
+{id:"clover",cat:"Games",title:"Cloverhollow",bar:"Cloverhollow (Godot)",status:"Playable",
+ img:"img/cloverhollow.jpg",
+ text:"A cozy farming life sim. Grow crops through four seasons, meet the villagers, and turn up for the festivals. All the art was painted by Google Gemini and cut into sprites with scripts.",
+ pts:["Eight crops, each with its own season","Villagers who follow a daily schedule","Four festivals a year, from blossom to winter star","Character looks, outfits and a shipping bin that pays overnight"],
+ tags:["Godot 4","GDScript","Gemini art"]},
 {id:"miner",cat:"Amiga",title:"Space Miner",bar:"Space Miner (A1200)",status:"Playable, in progress",
  img:"img/miner.png",pix:1,
  text:"A 2D mining platformer for the Amiga 1200, written in 68000 assembly. You land on a planet, dig down for copper, gold, crystal and ruby, carry the ore back to your ship, then fly to a space station to sell it and buy upgrades.",
@@ -191,6 +206,22 @@ const P=[
 ,{cat:"Homelab",title:"torrent-mover",status:"Running",text:"Every 5 minutes, moves .torrent files from Downloads to the NAS watch folder over SSH, safely: it uploads under a temporary name, waits for files still downloading and retries on failure.",tags:["Shell","systemd","SSH"]}
 ,{cat:"Homelab",title:"Homelab dashboards",status:"Live pages",text:"Dashboards for the home lab: an operations overview of the servers and services, and a network health page.",tags:["Dashboard"]}
 ,{cat:"Web",title:"scotsworld logos",status:"Finished",text:"A set of logo designs for scotsworld, the home server, generated from Python and compared on one preview page.",tags:["Python","SVG"]}
+,{cat:"PICO-8",title:"LUNARBACK",status:"Cart and video made",text:"A PICO-8 cinematic: a flat-shaded 3D hoverbike chase, then a rooftop escape with skeletal animation and a drone shootout.",tags:["PICO-8","Lua","3D"]}
+,{cat:"PICO-8",title:"The Entertainer",status:"Cart and video made",text:"Scott Joplin's rag played on a double-sided circular piano keyboard tumbling in 3D. The keys light up from the notes actually playing.",tags:["PICO-8","Lua","Music"]}
+,{cat:"PICO-8",title:"LunarJetman Twister",status:"Cart and video made",text:"A classic demoscene twister: a square column where every scanline sits at a different angle, so it winds up, unwinds and reverses. With an original four-channel chiptune.",tags:["PICO-8","Lua","Demoscene"]}
+,{cat:"PICO-8",title:"PICO-8 demos",status:"Small experiments",text:"A handful of one-off carts: a see-through glenz vector, a Rubik's cube, vertical raster bars and a demo called Afterimage.",tags:["PICO-8","Lua","Demoscene"]}
+,{cat:"Amiga",title:"Circle Scroller",status:"Open source",text:"A scroll text that runs round a ring instead of a straight line, while the ring flips in 3D like a coin over a starfield. Runs on OCS, ECS and AGA machines, with a Commodore 64 port.",tags:["68000 asm","C64 port","Demoscene"],link:["View on GitHub","https://github.com/scotbeachell-lab/amiga-circle-scroller"]}
+,{cat:"Amiga",title:"Plasma 1200",status:"Working",text:"A full-resolution plasma for the Amiga 1200 in 128 colours at 50 fps, with a sine scroller the plasma shows through and a graffiti LunarjetmaN logo.",tags:["68020 asm","AGA","Demoscene"]}
+,{cat:"Amiga",title:"Amiberry OS",status:"Builds from source",text:"A small Linux system for PCs that boots straight into the Amiberry Amiga emulator, full screen, with no desktop in between.",tags:["Buildroot","Linux","Amiberry"]}
+,{cat:"C64",title:"PODRACER",status:"Playable",text:"A top-down sci-fi podracer for the Commodore 64. Steer, throttle and brake with the joystick, and boost while watching the heat.",tags:["6502 asm","KickAssembler"]}
+,{cat:"Games",title:"Scarf Runner",status:"Playable",text:"A side-scrolling platformer with six levels, from Whispering Woods to the Haunted Castle. Stomp slimes, grab coins and reach the flag. Each level is a plain text map.",tags:["Godot 4","GDScript","Gamepad"]}
+,{cat:"Games",title:"LEGO Village",status:"Prototype",text:"A little brick-built village in Godot where every brick, stud, house and road is placed from code. Drag to orbit and scroll to zoom.",tags:["Godot 4.7","GDScript","3D"]}
+,{cat:"Web",title:"Retro TV",status:"Working",text:"A vintage TV with a pile of cartridges: pick a system, pick a game, and it plays on the TV's screen. Has a full-screen mode for the Steam Deck.",tags:["EmulatorJS","JavaScript","Steam Deck"]}
+,{cat:"Web",title:"Vireo-65",status:"Working",text:"An imaginary 8-bit home computer that runs in a web page: a 1 MHz 6502 with an MC6847 display and a SID sound chip, booting straight into Enhanced BASIC, with a tape deck and the Wozmon monitor.",tags:["6502","SID","MC6847","JavaScript"]}
+,{cat:"Web",title:"Mist Raymarcher",status:"Finished",text:"A blocky voxel landscape drawn entirely in one fragment shader: rolling hills, trees and water fading into coloured mist, with the LunarjetmaN logo floating over it.",tags:["three.js","GLSL","WebCodecs"]}
+,{cat:"Web",title:"The Obsidian Mire",status:"Interactive scene",text:"A 3D dark-fantasy diorama: four heroes hide behind giant leviathan ribs in a foggy bog while torch-lit thralls and hounds patrol below a black citadel.",tags:["three.js","WebGL","Particles"]}
+,{cat:"Desktop",title:"Modshelf",status:"Working",text:"A mod manager for Fallout, Skyrim and Oblivion on Linux with Steam and Proton. Installs archives by drag and drop, walks through FOMOD installers and shows which mods override which.",tags:["Python","GTK4","Linux"]}
+,{cat:"Homelab",title:"Home Kubernetes",status:"Running",text:"A single-node k3s cluster on the home server, with setup scripts and manifests so it can be rebuilt from scratch.",tags:["k3s","Proxmox","Tailscale"]}
 
 ];
 const cats=["All",...new Set(P.map(p=>p.cat))];
